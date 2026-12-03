@@ -5,7 +5,7 @@
 # traefik.yml — because CLI flags can't cleanly express a map of lists.
 services:
   main:
-    image: traefik:v3.7
+    image: traefik:v3.8
     command:
       - --configFile=/etc/traefik/traefik.yml
     ports:
@@ -36,7 +36,7 @@ services:
   # routeMiddlewares assertions become a coin toss (CI caught exactly
   # that on 2026-07-30; three local runs had not).
   leaf:
-    image: traefik:v3.7
+    image: traefik:v3.8
     command:
       - --api.insecure=true
       - --entrypoints.web.address=:80
@@ -48,7 +48,7 @@ services:
 
   # The leaf behind the mTLS gate. Serves a host nothing else serves.
   leaf2:
-    image: traefik:v3.7
+    image: traefik:v3.8
     command:
       - --api.insecure=true
       - --entrypoints.web.address=:80
